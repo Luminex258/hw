@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+    <!-- Tailwind CSS for basic styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex justify-center items-center min-h-screen bg-blue-50 font-sans">
+
+    <div class="bg-white p-6 rounded-lg shadow-md text-center max-w-sm w-full">
+        <h1 class="text-2xl font-bold text-gray-800 mb-4">Calculator</h1>
+
+        <!-- Display Area for Results -->
+        <div id="result-display" class="bg-gray-800 text-white text-3xl p-3 mb-4 rounded-md text-right overflow-hidden whitespace-nowrap">0</div>
+
+        <!-- Input Fields -->
+        <input type="number" id="num1" placeholder="First number" class="w-full p-2 mb-2 border border-gray-300 rounded-md focus:outline-none focus:border-indigo-500">
+        <input type="number" id="num2" placeholder="Second number" class="w-full p-2 mb-4 border border-gray-300 rounded-md focus:outline-none focus:border-indigo-500">
+
+        <!-- Operation Buttons -->
+        <div class="grid grid-cols-2 gap-3 mb-4">
+            <button onclick="calculate('add')" class="bg-indigo-600 text-white p-3 rounded-md hover:bg-indigo-700 transition duration-150 ease-in-out font-semibold text-lg">+</button>
+            <button onclick="calculate('sub')" class="bg-indigo-600 text-white p-3 rounded-md hover:bg-indigo-700 transition duration-150 ease-in-out font-semibold text-lg">-</button>
+            <button onclick="calculate('mul')" class="bg-indigo-600 text-white p-3 rounded-md hover:bg-indigo-700 transition duration-150 ease-in-out font-semibold text-lg">×</button>
+            <button onclick="calculate('div')" class="bg-indigo-600 text-white p-3 rounded-md hover:bg-indigo-700 transition duration-150 ease-in-out font-semibold text-lg">÷</button>
+        </div>
+
+        <!-- Error Message Area -->
+        <p id="error-message" class="text-red-600 text-sm font-medium h-5"></p>
+
+        <script>
+            /**
+             * This function performs a basic arithmetic calculation.
+             * It gets two numbers from the input fields,
+             * does the math based on the button clicked,
+             * and shows the result in the display area.
+             *
+             * @param {string} operationType - Tells us which math operation to do (like 'add', 'sub', etc.).
+             */
+            function calculate(operationType) {
+                // Get the input elements by their 'id'
+                const num1Input = document.getElementById('num1');
+                const num2Input = document.getElementById('num2');
+                const resultDisplay = document.getElementById('result-display');
+                const errorMessage = document.getElementById('error-message');
+
+                // Clear any old error messages
+                errorMessage.textContent = '';
+
+                // Convert the text from input fields into actual numbers
+                // parseFloat allows for decimal numbers
+                const num1 = parseFloat(num1Input.value);
+                const num2 = parseFloat(num2Input.value);
+
+                // Check if the inputs are valid numbers.
+                // If not, show an error and stop.
+                if (isNaN(num1) || isNaN(num2)) {
+                    errorMessage.textContent = 'Please enter valid numbers.';
+                    resultDisplay.textContent = 'Error'; // Show "Error" in the main display
+                    return; // Stop the function here
+                }
+
+                let result; // This variable will store our calculation result
+
+                // Use 'switch' to choose which operation to perform
+                switch (operationType) {
+                    case 'add':
+                        result = num1 + num2;
+                        break;
+                    case 'sub':
+                        result = num1 - num2;
+                        break;
+                    case 'mul':
+                        result = num1 * num2;
+                        break;
+                    case 'div':
+                        // Check for division by zero, which is not allowed
+                        if (num2 === 0) {
+                            errorMessage.textContent = 'Cannot divide by zero!';
+                            resultDisplay.textContent = 'Error'; // Show "Error" in the main display
+                            return; // Stop the function here
+                        }
+                        result = num1 / num2;
+                        break;
+                    default:
+                        // This case should not normally be reached if buttons are set up correctly
+                        errorMessage.textContent = 'Unknown operation.';
+                        resultDisplay.textContent = 'Error';
+                        return;
+                }
+
+                // Display the calculated result in the 'result-display' area.
+                // toFixed(2) makes sure the number has 2 decimal places.
+                resultDisplay.textContent = result.toFixed(2);
+            }
+        </script>
+    </div>
+
+</body>
+</html>
